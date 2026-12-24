@@ -6,6 +6,12 @@ Turn speech into editable Simplified Chinese captions, or an SRT into a kinetic 
 
 [![Animated typography on warm paper](docs/cover.jpg)](docs/demo.mp4)
 
+## Video reference + idea
+
+After installation try `.\reel.cmd remix "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" "春天没看日历，第一朵花开了，它就来了"`. Use a trusted public video supported by yt-dlp (200 MiB limit) or a local file. Popost analyses up to 60 seconds of silent visuals locally. The result is a new silent kinetic short, subtitles and an editable scene, not a copy of the source. Keep extracted frames private.
+
+The CLI uses title templates or splits supplied copy. For original writing, use the agent skill or pass UTF-8 text with --script. Use --analyze-only then pass the resulting directory instead of a URL to reuse the analysis offline. Optional --art accepts numbered stills (01.jpg, 02.png, etc.), one per cue.
+
 ## Start without a model
 
 Windows x64, Python 3.11/3.12, Node.js 22.19+ with npm, Edge or Chrome and Microsoft YaHei. Run from a writable checkout in PowerShell. The first installation needs network access.

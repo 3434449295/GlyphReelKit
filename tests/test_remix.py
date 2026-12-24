@@ -59,6 +59,19 @@ class RemixTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 remix.create(args)
 
+    def test_title_or_copy(self):
+        self.assertIn('字映', remix.draft('给字映做一个宣传片').splitlines())
+        self.assertGreater(len(remix.draft('春天').splitlines()), 1)
+        self.assertEqual(remix.draft('下雨了，回家吧'), '下雨了，回家吧')
+
+    def test_portable_analysis(self):
+        path = self.root/'reference.json'
+        path.write_text(json.dumps(self.plan), 'utf8')
+        self.assertEqual(reference.load_saved(self.root), self.plan)
+        path.write_text('{"portrait":true,"shots":[]}', 'utf8')
+        with self.assertRaises(ValueError):
+            reference.load_saved(self.root)
+
     def test_missing_art(self):
         with self.assertRaises(ValueError):
             remix.artwork(self.root, self.root, 1)
