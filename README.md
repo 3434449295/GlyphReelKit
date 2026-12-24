@@ -18,6 +18,15 @@
 
 默认写入 output 下的新目录。支持 yt-dlp 可读的公开视频（最多下载 200 MiB）或本地视频，取前 60 秒静音画面交给 Popost 本地拆片。不登录、不付费解析；平台限制时改传本地视频。分析目录含参考帧，不要公开。旧版本请先运行 install.cmd --skip-model 更新依赖。
 
+**同一条参考片，改稿不必重新下载。** 首次用 --analyze-only 只拆片，再把分析目录作为输入。第二步可离线重复，每次换一个新输出目录：
+
+~~~powershell
+.\reel.cmd remix "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" "春天" --analyze-only -o output\spring-ref
+.\reel.cmd remix output\spring-ref "春天" --script examples\script.txt -o output\spring-film
+~~~
+
+分析目录里的 reference.json 记录画幅、镜头时长和配色。成片目录里的 story.json 记录实际切句时间；为保证可读性，切句不一定逐帧复刻原片。交付 motion.mp4、subtitles.srt 和 follow.ass，不要把分析目录一起发出。
+
 ## 先做一支片
 
 准备 **Windows x64、Python 3.11/3.12、Node.js 22.19+（含 npm）、Edge 或 Chrome、微软雅黑**。把源码解压到可写目录，打开 PowerShell。首次安装需联网；仅试用样片无需下载语音模型。
