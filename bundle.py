@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 root = Path(__file__).resolve().parent
 files = """
-.gitattributes .github/workflows/tests.yml .gitignore
+.gitattributes docs/tests.yml.example .gitignore
 Drop.cmd install.cmd reel.cmd LICENSE README.en.md README.md THIRD_PARTY.md
 docs/cover.jpg docs/demo.mp4 docs/voice.md examples/demo.srt examples/script.txt
 package-lock.json package.json requirements.txt setup_local.py bundle.py
