@@ -1,0 +1,10 @@
+{
+  "name": "glyph-reel-kit",
+  "version": "0.2.0",
+  "private": true,
+  "dependencies": {
+    "@ffprobe-installer/win32-x64": "5.1.0",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.69"
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;box-sizing:border-box}
+body{font:600 28px "Microsoft YaHei",sans-serif;overflow:hidden}
+#root{--bg:#f6f0e2;--ink:#20211e;--pop:#e44723;--disc:#22221f;--line:#494942;
+position:relative;width:1920px;height:1080px;background:var(--bg);color:var(--ink);overflow:hidden}
+#root.mint{--bg:#102526;--ink:#f0f6ee;--pop:#99efc2;--disc:#071415;--line:#274543}
+header,footer{position:absolute;left:108px;right:108px;display:flex;align-items:center;justify-content:space-between;
+font:bold 29px Consolas,monospace;letter-spacing:3px}
+header{top:76px;border-bottom:2px solid;padding-bottom:30px}
+footer{bottom:68px;font-size:24px}
+.logo{display:flex;gap:20px;align-items:center;font:900 36px Arial;letter-spacing:-1px}
+.mark{display:flex;gap:5px;align-items:center;transform:skew(-14deg)}
+.mark i{width:9px;height:28px;background:var(--pop)}.mark i:nth-child(2){height:43px}
+#disc{border-radius:50%;width:700px;height:700px;position:absolute;right:-65px;top:185px;
+background:repeating-radial-gradient(circle,var(--disc) 0 6px,var(--line) 7px 8px);
+border:10px solid var(--disc);box-shadow:0 10px 16px #0002}
+#disc:before{position:absolute;inset:30%;content:"";border-radius:50%;background:var(--pop)}
+#disc:after{position:absolute;inset:48%;content:"";border-radius:100%;background:var(--bg)}
+#disc svg{position:absolute;width:100%;height:100%;fill:var(--bg)}
+#needle{position:absolute;top:228px;right:114px;width:6px;height:162px;background:var(--bg);transform:rotate(30deg)}
+#needle:after{content:"";position:absolute;width:26px;height:56px;left:-10px;bottom:-15px;background:var(--pop)}
+.cue{position:absolute;left:108px;top:297px;width:1100px;height:490px}
+label{display:block;color:var(--pop);font:bold 38px Consolas;letter-spacing:3px}
+h1{height:300px;display:flex;align-items:center;font-weight:900;white-space:pre}
+h1 span{display:inline-block}
+.bars{display:flex;gap:5px;align-items:center;height:82px;position:absolute;left:110px;top:707px}
+.bars i{width:6px;background:var(--ink)}
+#rail{position:absolute;bottom:132px;left:108px;right:108px;height:6px;background:#80808044}
+#bar{background:var(--pop);height:100%;transform-origin:left}
+
+.mint #disc,.mint #needle{visibility:hidden}
+.mint .cue{left:110px;width:1700px;text-align:center;top:288px}
+.mint h1{justify-content:center;transform:scale(1.26);transform-origin:center}
+.mint .bars{left:50%;transform:translateX(-50%);top:752px;gap:10px}
+.mint .bars i{border-radius:5px;width:7px}
+.mint label{font-size:32px;letter-spacing:9px}
+.mint #rail{height:3px}
+.mint header{border-color:#406059}
+.mint .logo{color:var(--pop)}
+</style></head><body>
+<div id="root" class="@THEME@" data-composition-id="main" data-start="0" data-duration="@DUR@" data-width="1920" data-height="1080">
+<header><div class="logo"><b class="mark"><i></i><i></i><i></i></b>GlyphReelKit</div><div>字 映　 /　 MOTION TYPE</div></header>
+<div id="disc"><svg viewBox="0 0 680 680"><path id="arc" fill="none" d="M 340,340 m -290,0 a 290,290 0 1,1 580,0 a 290,290 0 1,1 -580,0"/>
+<text font-size="24" letter-spacing="6"><textPath href="#arc">GLYPH REEL　•　SIDE A　 /　 33⅓ RPM</textPath></text></svg></div><div id="needle"></div>
+<div class="bars">@BARS@</div><div id="rail"><div id="bar"></div></div>
+<footer><div>LOCAL FIRST　 +　 中文动态字幕</div><div>1920 × 1080　 /　 30 FPS</div></footer>
+@CUES@
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#bar",{scaleX:0},{scaleX:1,ease:"none",duration:@DUR@},0);
+tl.to("#disc",{rotation:@DUR@*26,ease:"none",duration:@DUR@},0);
+const pop=getComputedStyle(document.querySelector("#root")).getPropertyValue("--pop").trim();
+const bars=document.querySelectorAll(".bars i");
+bars.forEach((el,i)=>tl.fromTo(el,{backgroundColor:"var(--ink)"},{backgroundColor:pop,duration:.04},i*@DUR@/bars.length));
+@TIMES@.forEach((times,i)=>{
+  const cue=document.getElementById('cue'+i), start=times[0], end=times[times.length-1];
+  const t=Math.min(.16,(end-start)/4);
+  tl.fromTo(cue,{opacity:0,y:26},{opacity:1,y:0,ease:"power3.out",duration:t},start);
+  cue.querySelectorAll('span').forEach((el,j)=>{
+    const d=Math.min(.075,(end-times[j])/2);
+    tl.to(el,{color:pop,duration:d},times[j]);
+    tl.to(el,{y:-10,duration:d,ease:"power2.out",repeat:1,yoyo:true},times[j]);
+  });
+  tl.to(cue,{opacity:0,y:-14,duration:t*.7,ease:"power2.in"},end-t*.7);
+});
+window.__timelines.main=tl;
+</script></body></html>

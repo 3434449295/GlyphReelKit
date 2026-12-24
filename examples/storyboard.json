@@ -1,0 +1,5 @@
+[
+  {"idx":0,"cam_idx":0,"is_last":false,"visual_desc":"清晨，<林>拉开书店的卷帘门。","audio_desc":"[Speaker] 林 (轻声): 今天，开门早了点。"},
+  {"idx":1,"cam_idx":1,"is_last":false,"visual_desc":"一封信滑过门缝。","audio_desc":"[Sound Effect] 纸张落地"},
+  {"idx":2,"cam_idx":0,"is_last":true,"visual_desc":"<林>捡起信封，看向街角。","audio_desc":"[Narration] 信上写的，却是明天。"}
+]
