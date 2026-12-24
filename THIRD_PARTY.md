@@ -2,6 +2,8 @@
 
 The MIT grant covers original project code and templates only. This source archive excludes runtime binaries, model weights, fonts, sample voices and installed packages. End users install dependencies separately. The lock file records package versions and integrity hashes, not a license grant.
 
+- [Popost](https://github.com/PopostAI/popost) 4.6.34 — Popost License (Apache 2.0 with additional terms). Installed separately via npm, invoked as a local analysis CLI. Check upstream terms before distribution or hosted use.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Python package for public references. Use only media you may access and analyse. Keep analysis frames private.
 - [HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.69 — Apache-2.0 per package metadata.
 - [GSAP](https://gsap.com/standard-license/) 3.15.1 — Standard "no charge" license, not MIT. The scene generator copies the installed JS into the **local** scene for rendering. Review the license before distributing editable scenes, bundling dependencies or offering a hosted editing tool.
 - [FFmpeg](https://ffmpeg.org/legal.html) — licensing depends on build options. The [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) wheel supplies a binary; @ffprobe-installer/win32-x64 5.1.0 declares GPL-3.0. Do not infer the binary license from its wrapper. A binary distribution requires a separate compliance review.

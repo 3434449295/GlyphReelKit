@@ -14,6 +14,9 @@ from .subtitles import export, read_srt, recognize
 
 def run(args):
     mode = args.action
+    if mode == 'remix':
+        from .remix import create
+        return create(args)
     if mode == 'doctor':
         return rt.doctor()
     if mode == 'fetch':
@@ -71,6 +74,13 @@ def main():
     for task in ('doctor', 'fetch'):
         sub.add_parser(task)
     sub.add_parser('drop').add_argument('files', nargs='*')
+    remix = sub.add_parser('remix', help='Video link + idea → original kinetic short')
+    remix.add_argument('source', help='URL, local video, or previous analysis directory')
+    remix.add_argument('idea')
+    remix.add_argument('--script', type=Path, help='Original UTF-8 copy, one line per beat')
+    remix.add_argument('--art', type=Path, help='Original stills: 01.jpg, 02.png, ...')
+    remix.add_argument('--analyze-only', action='store_true')
+    remix.add_argument('-o', '--output', type=Path)
     voice = sub.add_parser('voice', help='Optional Qwen3-TTS; one sentence per line')
     voice.add_argument('script')
     voice.add_argument('--ref', required=True, help='Authorized WAV with a matching .txt')
@@ -94,7 +104,7 @@ def main():
             cmd.add_argument('--project', action='store_true', help='Save editable scene only')
     try:
         run(p.parse_args())
-    except (OSError, ValueError, subprocess.CalledProcessError, ImportError, RuntimeError) as e:
+    except (OSError, ValueError, subprocess.SubprocessError, ImportError, RuntimeError) as e:
         p.exit(1, f'GlyphReelKit: {e}\n')
 
 

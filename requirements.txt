@@ -2,3 +2,4 @@ imageio-ffmpeg==0.6.0
 faster-whisper==1.2.1
 av==15.1.0
 opencc-python-reimplemented==0.1.7
+yt-dlp==2026.12.12

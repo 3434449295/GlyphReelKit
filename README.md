@@ -6,6 +6,18 @@
 
 [![浅色唱片模板，文字随时间逐字点亮](docs/cover.jpg)](docs/demo.mp4)
 
+## 视频链接 + 一句想法
+
+告诉助手「参考这个链接，做一条关于春天的短片」。按 [Skill](skills/glyph-reel/SKILL.md) 先看开场和分镜，再写原创短稿、套用参考节奏与配色、输出横屏或竖屏动效、字幕及可编辑工程。默认无声，不复用原声和画面。可用 --art 指定逐句原创插图（01.jpg、02.png 等）。
+
+独立命令不调用编剧模型，短主题用固定句式展开，分句文案直接上屏；也可加 --script 指定 UTF-8 文案：
+
+~~~powershell
+.\reel.cmd remix "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" "春天没看日历，第一朵花开了，它就来了"
+~~~
+
+默认写入 output 下的新目录。支持 yt-dlp 可读的公开视频（最多下载 200 MiB）或本地视频，取前 60 秒静音画面交给 Popost 本地拆片。不登录、不付费解析；平台限制时改传本地视频。分析目录含参考帧，不要公开。旧版本请先运行 install.cmd --skip-model 更新依赖。
+
 ## 先做一支片
 
 准备 **Windows x64、Python 3.11/3.12、Node.js 22.19+（含 npm）、Edge 或 Chrome、微软雅黑**。把源码解压到可写目录，打开 PowerShell。首次安装需联网；仅试用样片无需下载语音模型。

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+*{margin:0;box-sizing:border-box}
+body{overflow:hidden;font-family:"Microsoft YaHei",sans-serif;color:#fffaf0}
+#root{position:relative;overflow:hidden;width:@W@px;height:@H@px;background:#101016}
+#fan{position:absolute;left:50%;top:50%;width:910px;height:910px;margin:-455px}
+i{position:absolute;inset:0 26%;border:2px solid currentColor;border-radius:50%}
+#glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,currentColor,transparent 66%);opacity:.2}
+section{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+img{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.5);z-index:-1}
+small{position:absolute;top:10%;color:var(--accent);font:32px Consolas;letter-spacing:6px}
+h1{letter-spacing:-.025em;white-space:pre;text-shadow:0 6px 24px #0009}
+span{display:inline-block}
+#rail{position:absolute;bottom:10%;left:9%;right:9%;height:4px;background:#ffffff30}
+#fill{height:100%;transform-origin:left;background:currentColor}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="@DUR@" data-width="@W@" data-height="@H@">
+<div id="glow"></div><div id="fan"></div>
+<div id="rail"><div id="fill"></div></div>
+@CUES@
+</div>
+<script>
+const tl=gsap.timeline({paused:true}), dur=@DUR@;
+const fan=document.querySelector('#fan');
+for(let i=0;i<36;i++){
+  const ring=document.createElement('i');
+  fan.appendChild(ring);
+  tl.fromTo(ring,{rotation:5*i,opacity:.09+i/600},
+    {rotation:6*i+55,scale:.65+.45*Math.sin(i/14),duration:dur,ease:'none'},0);
+}
+tl.fromTo('#fill',{scaleX:0},{scaleX:1,duration:dur,ease:'none'},0);
+document.querySelectorAll('section').forEach((el,i)=>{
+  const t=Number(el.dataset.start), d=Number(el.dataset.duration);
+  const color=el.style.getPropertyValue('--accent');
+  tl.to('#glow,#fan,#fill',{color,duration:i ? .24 : 0},t);
+  const photo=el.querySelector('img');
+  if(photo) tl.fromTo(photo,{scale:i%2?1.04:1.16},{scale:i%2?1.16:1.04,duration:d,ease:'none'},t);
+  tl.fromTo(el,{opacity:0,y:32},{opacity:1,y:0,duration:.2,ease:'power2.out'},t);
+  const chars=el.querySelectorAll('span');
+  chars.forEach((c,j)=>tl.to(c,{color,duration:.1},t+j*d/chars.length));
+  if(t+d<dur-.05) tl.to(el,{opacity:0,y:-22,duration:.13},t+d-.13);
+});
+window.__timelines={main:tl};
+</script></body></html>

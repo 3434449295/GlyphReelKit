@@ -13,6 +13,7 @@ reel/__init__.py reel/__main__.py reel/motion.py reel/runtime.py reel/subtitles.
 reel/voice.py reel_cli.py skills/glyph-reel/SKILL.md templates/record.html
 templates/mint.html tests/test_captions.py
 reel/vimax.py tests/test_vimax.py examples/storyboard.json
+reel/reference.py reel/remix.py templates/prism.html tests/test_remix.py
 """.split()
 
 
